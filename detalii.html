@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>Divide Et Impera</title>
+    <link href="css/plugins.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="body-inner">
+        <header id="header" data-transparent="true" data-fullwidth="true">
+            <div class="header-inner">
+                <div class="container">
+                    <div id="logo">
+                        <a href="index.html">
+                            <span class="logo-default">Divide Et Impera</span>
+                            <span class="logo-dark">Divide Et Impera</span>
+                        </a>
+                    </div>
+                    <div id="mainMenu">
+                        <div class="container">
+                            <nav>
+                                <ul>
+                                    <li><a href="index.html">Prima pagină</a></li>
+                                    <li><a href="detalii.html">Prezentare generală</a></li>
+                                    <li><a href="strategie.html">Strategie</a></li>
+                                    <li><a href="aplicatii.html">Aplicații</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section id="page-title" data-bg-parallax="images/bg.png">
+            <div class="container">
+                <div class="page-title">
+                    <h1>Prezentare generală</h1>
+                    <span>Detalii despre metod Divide Et Impera</span>
+                </div>
+                <div class="breadcrumb">
+                    <ul>
+                        <li><a href="index.html">Prima pagină</a> </li>
+                        <li class="active"><a href="#">Prezentare generală</a> </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="container-fluid">
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        
+                        <p>Divide et impera este o clasă de algoritmi care funcționează pe baza tacticii divide et impera.</p>
+
+                        <h4>Prezentare generală</h4>
+
+                        <p>Divide et impera se bazează pe principiul descompunerii problemei în două sau mai multe subprobleme (mai ușoare), care se rezolvă, iar soluția pentru problema inițială se obține combinând soluțiile subproblemelor. De multe ori, subproblemele sunt de același tip și pentru fiecare din ele se poate aplica aceeași tactică a descompunerii în (alte) subprobleme, până când (în urma descompunerilor repetate) se ajunge la probleme care admit rezolvare imediată.</p>
+
+                        <p>Nu toate problemele pot fi rezolvate prin utilizarea acestei tehnici. Se poate afirma că numărul celor rezolvabile prin "divide et impera" este relativ mic, tocmai datorită cerinței ca problema să admită o descompunere repetată.</p>
+                        
+                        <p>Divide et impera este o tehnică ce admite o implementare recursivă. Principiul general prin care se elaborează algoritmi recursivi este: "ce se întâmplă la un nivel, se întâmplă la orice nivel" (având grijă să asigurăm condițiile de terminare). Așadar, un algoritm prin divide et impera se elaborează astfel: la un anumit nivel avem două posibilități:</p>
+
+                        <ol class="ml-4">
+                            <li>s-a ajuns la o problemă care admite o rezolvare imediată (condiția de terminare), caz în care se rezolvă și se revine din apel;</li>
+                            <li>nu s-a ajuns în situația de la punctul 1, caz în care problema curentă este descompusă în (două sau mai multe) subprobleme, pentru fiecare din ele urmează un apel recursiv al funcției, după care combinarea rezultatelor are loc fie pentru fiecare subproblemă, fie la final, înaintea revenirii din apel.</li>
+                        </ol>
+
+                        <div align="center">
+                            <img src="images/divide-et-impera.png" class="mb-4">
+                        </div>
+                        
+                        <p>Subproblemele în care se descompun problema dată trebuie să fie:</p>
+                        <ul class="ml-4" style="list-style-type: square;">
+                            <li>de același tip cu problema dată;</li>
+                            <li>de dimensiuni mai mici (mai “ușoare”);</li>
+                            <li>independente (să nu se suprapună, prelucrează seturi de date distincte).</li>
+                        </ul>
+
+<pre contenteditable="true" editable="true" class="background-grey pl-4 pr-4" style="width: 40%;">Algoritm DivImp(P)
+    Dacă P este problemă elementară 
+        R &lt;- RezolvăDirect(P)
+    Altfel
+        [P1,P2] &lt;- Descompune(P)
+        R1 &lt;- DivImp(P1)
+        R2 &lt;- DivImp(P2)
+        R &lt;- Combină(R1,R2)
+    SfârșitDacă
+SfârșitAlgoritm</pre>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="widget">
+                                <div class="widget-title">Divide Et Impera</div>
+                                <p class="mb-5">Divide et impera se bazează pe principiul descompunerii problemei în două sau mai multe subprobleme (mai ușoare), care se rezolvă, iar soluția pentru problema inițială se obține combinând soluțiile subproblemelor.  </p>
+                                <a href="detalii.html" class="btn btn-inverted">DETALII</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="widget">
+                                        <div class="widget-title">Meniu</div>
+                                        <ul class="list">
+                                            <li><a href="index.html">Prima pagină</a></li>
+                                            <li><a href="detalii.html">Prezentare generală</a></li>
+                                            <li><a href="strategie.html">Strategie</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="widget">
+                                        <div class="widget-title">&nbsp;</div>
+                                        <ul class="list">
+                                            <li><a href="aplicatii.html">Aplicații</a></li>
+                                            <li><a href="contact.html">Contact</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <a id="scrollTop"><i class="icon-chevron-up"></i><i class="icon-chevron-up"></i></a>
+    <script src="js/jquery.js"></script>
+    <script src="js/plugins.js"></script>
+    <script src="js/functions.js"></script>
+</body>
+</html>

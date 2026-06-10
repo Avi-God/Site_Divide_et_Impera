@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>Divide Et Impera</title>
+    <link href="css/plugins.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/code.css" rel="stylesheet">
+</head>
+<body>
+    <div class="body-inner">
+        <header id="header" data-transparent="true" data-fullwidth="true">
+            <div class="header-inner">
+                <div class="container">
+                    <div id="logo">
+                        <a href="index.html">
+                            <span class="logo-default">Divide Et Impera</span>
+                            <span class="logo-dark">Divide Et Impera</span>
+                        </a>
+                    </div>
+                    <div id="mainMenu">
+                        <div class="container">
+                            <nav>
+                                <ul>
+                                    <li><a href="index.html">Prima pagină</a></li>
+                                    <li><a href="detalii.html">Prezentare generală</a></li>
+                                    <li><a href="strategie.html">Strategie</a></li>
+                                    <li><a href="aplicatii.html">Aplicații</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section id="page-title" data-bg-parallax="images/bg.png">
+            <div class="container">
+                <div class="page-title">
+                    <h1>Aplicații</h1>
+                    <span>Cmmdc al elementelor dintr-un vector</span>
+                </div>
+                <div class="breadcrumb">
+                    <ul>
+                        <li><a href="index.html">Prima pagină</a> </li>
+                        <li class="active"><a href="#">Aplicații</a> </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="container-fluid">
+
+            <div class="container">
+                <div class="row">
+                    <div class="sidebar sticky-sidebar col-lg-8">
+
+                        <h4>Cmmdc al elementelor dintr-un vector</h4>
+
+                        <p>Fie un vector V cu n elemente naturale nenule, indexate de la 1 la n. Să se determine cel mai mare divizor comun al lor.</p>
+                        <p>La fel în cazul problemei precedente, o transformă într-una cu secvențe. Vom determina cel mai mare divizor comun al elementelor dintr-o secvență delimitată de indicii st și dr.</p>
+                        
+                        <p>CMMDC(V,st,dr):</p>
+
+                        <ul>
+                            <li>dacă secvența este formată dintr-un singur element (st == dr), atunci rezultatul este chiar V[st];</li>
+                            <li>altfel:
+                                <ul>
+                                    <li>determinăm indicele de la mijloc, m = (st + dr) / 2;</li>
+                                    <li>determinăm recursiv a = CMMDC(V, st, m);</li>
+                                    <li>determinăm recursiv b = CMMDC(V, m + 1, dr);</li>
+                                    <li>rezultatul este Cmmdc2(a,b), unde Cmmdc2(x,y) este cel mai mare divizor comun a lui x și y, și poate fi determinat cu algoritmul lui Euclid.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+
+                    </div>
+                    <div class="content col-lg-4">
+                        <div class="post-thumbnail-list">
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="aplicatii.html">Maximul dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a2.html">Minimul dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a3.html">Suma elementelor dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a4.html">Cmmdc al elementelor dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a5.html">Căutare binară</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="widget">
+                                <div class="widget-title">Divide Et Impera</div>
+                                <p class="mb-5">Divide et impera se bazează pe principiul descompunerii problemei în două sau mai multe subprobleme (mai ușoare), care se rezolvă, iar soluția pentru problema inițială se obține combinând soluțiile subproblemelor.  </p>
+                                <a href="detalii.html" class="btn btn-inverted">DETALII</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="widget">
+                                        <div class="widget-title">Meniu</div>
+                                        <ul class="list">
+                                            <li><a href="index.html">Prima pagină</a></li>
+                                            <li><a href="detalii.html">Prezentare generală</a></li>
+                                            <li><a href="strategie.html">Strategie</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="widget">
+                                        <div class="widget-title">&nbsp;</div>
+                                        <ul class="list">
+                                            <li><a href="aplicatii.html">Aplicații</a></li>
+                                            <li><a href="contact.html">Contact</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <a id="scrollTop"><i class="icon-chevron-up"></i><i class="icon-chevron-up"></i></a>
+    <script src="js/jquery.js"></script>
+    <script src="js/plugins.js"></script>
+    <script src="js/functions.js"></script>
+</body>
+</html>

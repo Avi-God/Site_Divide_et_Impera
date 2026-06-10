@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>Divide Et Impera</title>
+    <link href="css/plugins.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/code.css" rel="stylesheet">
+</head>
+<body>
+    <div class="body-inner">
+        <header id="header" data-transparent="true" data-fullwidth="true">
+            <div class="header-inner">
+                <div class="container">
+                    <div id="logo">
+                        <a href="index.html">
+                            <span class="logo-default">Divide Et Impera</span>
+                            <span class="logo-dark">Divide Et Impera</span>
+                        </a>
+                    </div>
+                    <div id="mainMenu">
+                        <div class="container">
+                            <nav>
+                                <ul>
+                                    <li><a href="index.html">Prima pagină</a></li>
+                                    <li><a href="detalii.html">Prezentare generală</a></li>
+                                    <li><a href="strategie.html">Strategie</a></li>
+                                    <li><a href="aplicatii.html">Aplicații</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section id="page-title" data-bg-parallax="images/bg.png">
+            <div class="container">
+                <div class="page-title">
+                    <h1>Aplicații</h1>
+                    <span>Minimul elementelor dintr-un vector</span>
+                </div>
+                <div class="breadcrumb">
+                    <ul>
+                        <li><a href="index.html">Prima pagină</a> </li>
+                        <li class="active"><a href="#">Aplicații</a> </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="container-fluid">
+
+            <div class="container">
+                <div class="row">
+                    <div class="sidebar sticky-sidebar col-lg-8">
+
+                        <h4>Minimul elementelor dintr-un vector</h4>
+
+                        <p>Se citește un vector cu n componente, numere naturale. Se cere să se tipărească valoarea minimă.</p>
+                        <p>Funcția căutată va genera valoarea minimă dintre numerele reținute în vector pe o poziție dintre i și j (inițial, i=1, j=n). Pentru aceasta, se procedează astfel:</p>
+
+                        <ul class="ml-4" style="list-style-type: circle;">
+                            <li>dacă i=j, valoarea minimă va fi v[i];</li>
+                            <li>în caz contrar, se împarte vectorul în doi subvectori - presupunem varianta pentru paralelizare pe 2 procesoare. Se calculează mijlocul m al intervalului [i, j]: m = (i+j) div 2. Primul subvector va conține componentele de la i la m, al doilea va conține componentele de la (m+1) la j; se rezolvă subproblemele (aflându-se astfel minimul pentru fiecare din subvectori), iar soluția curentă va fi dată de valoarea minimă dintre rezultatele celor două subprobleme.</li>
+                        </ul>
+
+<div class="mw-highlight mw-highlight-lang-cpp mw-content-ltr mt-4" dir="ltr"><pre><span></span> <span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
+<span class="k">using</span> <span class="k">namespace</span> <span class="n">std</span><span class="p">;</span>
+<span class="kt">int</span> <span class="n">v</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span><span class="n">n</span><span class="p">;</span>
+
+<span class="kt">int</span> <span class="nf">min</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="p">,</span> <span class="kt">int</span> <span class="n">j</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">m</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">i</span><span class="o">==</span><span class="n">j</span><span class="p">)</span> <span class="k">return</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+    <span class="k">else</span>
+    <span class="p">{</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="n">j</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">;</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">min</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">m</span><span class="p">);</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">min</span><span class="p">(</span><span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">);</span>
+    <span class="k">if</span>  <span class="p">(</span><span class="n">a</span><span class="o">&lt;</span><span class="n">b</span><span class="p">)</span> <span class="k">return</span> <span class="n">a</span><span class="p">;</span>
+    <span class="k">else</span> <span class="k">return</span> <span class="n">b</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span> <span class="nf">main</span><span class="p">(</span> <span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">cout</span><span class="o">&lt;&lt;</span><span class="err">”</span><span class="n">n</span><span class="o">=</span><span class="err">”</span><span class="p">;</span><span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">n</span><span class="p">;</span>
+    <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;=</span><span class="n">n</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span>
+    <span class="p">{</span>
+    <span class="n">cout</span><span class="o">&lt;&lt;</span><span class="err">”</span><span class="n">v</span><span class="p">[</span><span class="err">“</span><span class="o">&lt;&lt;</span><span class="n">i</span><span class="o">&lt;&lt;</span><span class="err">”</span><span class="p">]</span><span class="o">=</span><span class="err">”</span><span class="p">;</span> <span class="n">cin</span><span class="o">&gt;&gt;</span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+    <span class="p">}</span>
+    <span class="n">cout</span><span class="o">&lt;&lt;</span><span class="err">”</span><span class="n">min</span><span class="o">=</span><span class="err">”</span><span class="o">&lt;&lt;</span><span class="n">min</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="p">);</span>
+    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+
+                    </div>
+                    <div class="content col-lg-4">
+                        <div class="post-thumbnail-list">
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="aplicatii.html">Maximul dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a2.html">Minimul dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a3.html">Suma elementelor dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a4.html">Cmmdc al elementelor dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a5.html">Căutare binară</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="widget">
+                                <div class="widget-title">Divide Et Impera</div>
+                                <p class="mb-5">Divide et impera se bazează pe principiul descompunerii problemei în două sau mai multe subprobleme (mai ușoare), care se rezolvă, iar soluția pentru problema inițială se obține combinând soluțiile subproblemelor.  </p>
+                                <a href="detalii.html" class="btn btn-inverted">DETALII</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="widget">
+                                        <div class="widget-title">Meniu</div>
+                                        <ul class="list">
+                                            <li><a href="index.html">Prima pagină</a></li>
+                                            <li><a href="detalii.html">Prezentare generală</a></li>
+                                            <li><a href="strategie.html">Strategie</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="widget">
+                                        <div class="widget-title">&nbsp;</div>
+                                        <ul class="list">
+                                            <li><a href="aplicatii.html">Aplicații</a></li>
+                                            <li><a href="contact.html">Contact</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <a id="scrollTop"><i class="icon-chevron-up"></i><i class="icon-chevron-up"></i></a>
+    <script src="js/jquery.js"></script>
+    <script src="js/plugins.js"></script>
+    <script src="js/functions.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>Divide Et Impera</title>
+    <link href="css/plugins.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/code.css" rel="stylesheet">
+</head>
+<body>
+    <div class="body-inner">
+        <header id="header" data-transparent="true" data-fullwidth="true">
+            <div class="header-inner">
+                <div class="container">
+                    <div id="logo">
+                        <a href="index.html">
+                            <span class="logo-default">Divide Et Impera</span>
+                            <span class="logo-dark">Divide Et Impera</span>
+                        </a>
+                    </div>
+                    <div id="mainMenu">
+                        <div class="container">
+                            <nav>
+                                <ul>
+                                    <li><a href="index.html">Prima pagină</a></li>
+                                    <li><a href="detalii.html">Prezentare generală</a></li>
+                                    <li><a href="strategie.html">Strategie</a></li>
+                                    <li><a href="aplicatii.html">Aplicații</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section id="page-title" data-bg-parallax="images/bg.png">
+            <div class="container">
+                <div class="page-title">
+                    <h1>Aplicații</h1>
+                    <span>Suma elementelor dintr-un vector</span>
+                </div>
+                <div class="breadcrumb">
+                    <ul>
+                        <li><a href="index.html">Prima pagină</a> </li>
+                        <li class="active"><a href="#">Aplicații</a> </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="container-fluid">
+
+            <div class="container">
+                <div class="row">
+                    <div class="sidebar sticky-sidebar col-lg-8">
+
+                        <h4>Suma elementelor dintr-un vector</h4>
+
+                        <p>Fie un vector V cu n elemente întregi, indexate de la 1 la n. Să se determine suma lor. Problema este binecunoscută. Cum o rezolvăm prin metoda Divide et Impera? Care sunt subproblemele?</p>
+                        <p>A împărți problema în subprobleme constă de fapt în a împărți vectorul în doi subvectori, cu număr (aproape) egal de elemente. Primul subvector ar fi V cu elementele indexate de la 1 la n/2 (prima jumătate a lui V), iar al doilea ar fi a doua jumătate – elementele indexate de la n/2+1 la n.</p>
+                        <p>Prima jumătate este un vector, dar a jumătate nu mai este un vector, elementele nu mai sunt indexate de la 1 la ..., deci cele două subprobleme nu mai sunt de același tip (sau cel puțin nu în mod direct). Putem reformula problema inițială astfel:</p>
+
+                        <p>Fie un vector V cu n elemente întregi, indexate de la 1 la n. Determinați suma elementelor din secvență delimitată de indicii 1 și n. Vom realiza o funcție care să determine pentru vectorul V suma elementelor din secvența delimitată de indicii st și dr. Pentru a rezolva problema dată vom apela funcția cu parametrii st=1 și dr=n. Această abordare are două avantaje:</p>
+
+                        <ul class="ml-4" style="list-style-type: circle;">
+                            <li>putem rezolva problema prin metoda divide et impera – o secvență poate fi împărțită în alte după secvențe, de dimensiuni mai mici;</li>
+                            <li>putem folosi funcția realizată pentru a determina suma elementelor din orice secvența a vectorului.</li>
+                        </ul>
+
+                        <p>Pentru secvența delimitată de st și dr, procedăm astfel:</p>
+
+                        <ul>
+                            <li>dacă st == dr, atunci suma este V[st];</li>
+                            <li>altfel:
+                                <ul>
+                                    <li>împărțim problema în subprobleme: determinăm mijlocul secvenței, m = (st + dr) / 2; astfel, obținem două secvențe: prima conține elementele cu indici între st și m, iar a doua conține elementele cu indici între m+1 și dr (observăm că cele două secvențe nu au elemente comune – subproblemele sunt independente);</li>
+                                    <li>rezolvăm cele două subprobleme în același mod:
+                                        <ul>
+                                            <li>determinăm S1 = suma din prima secvență</li>
+                                            <li>determinăm S2 = suma din a doua secvență;</li>
+                                        </ul>
+                                    </li>
+                                    <li>combinăm rezultatele: suma pe secvența inițială este egală cu S1 + S2.</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+<pre class="code_cpp cm-s-default mt-4" data-lang="text/x-c++src" contenteditable="true" editable="true"><span class="cm-keyword">int</span> <span class="cm-variable">Suma</span>(<span class="cm-keyword">int</span> <span class="cm-variable">V</span>[], <span class="cm-keyword">int</span> <span class="cm-variable">st</span>, <span class="cm-keyword">int</span> <span class="cm-variable">dr</span>)
+{
+    <span class="cm-keyword">if</span>(<span class="cm-variable">st</span> <span class="cm-operator">==</span> <span class="cm-variable">dr</span>)
+        <span class="cm-keyword">return</span> <span class="cm-variable">V</span>[<span class="cm-variable">st</span>]; <span class="cm-comment">// problemă elementară</span>
+    <span class="cm-keyword">else</span>
+    {
+        <span class="cm-keyword">int</span> <span class="cm-variable">m</span> <span class="cm-operator">=</span> (<span class="cm-variable">st</span> <span class="cm-operator">+</span> <span class="cm-variable">dr</span>) <span class="cm-operator">/</span> <span class="cm-number">2</span>; <span class="cm-comment">// împărțim problema în subprobleme</span>
+        <span class="cm-keyword">int</span> <span class="cm-variable">s1</span> <span class="cm-operator">=</span> <span class="cm-variable">Suma</span>(<span class="cm-variable">V</span>, <span class="cm-variable">st</span>, <span class="cm-variable">m</span>); <span class="cm-comment">// rezolvăm prima subproblemă</span>
+        <span class="cm-keyword">int</span> <span class="cm-variable">s2</span> <span class="cm-operator">=</span> <span class="cm-variable">Suma</span>(<span class="cm-variable">V</span>, <span class="cm-variable">m</span> <span class="cm-operator">+</span> <span class="cm-number">1</span>, <span class="cm-variable">dr</span>); <span class="cm-comment">// rezolvăm a doua subproblemă</span>
+        <span class="cm-keyword">return</span> <span class="cm-variable">s1</span> <span class="cm-operator">+</span> <span class="cm-variable">s2</span>; <span class="cm-comment">// combinăm rezultatele</span>
+    }
+}
+<span class="cm-keyword">int</span> <span class="cm-variable">main</span>()
+{
+    <span class="cm-keyword">int</span> <span class="cm-variable">V</span>[<span class="cm-number">101</span>], <span class="cm-variable">n</span>;
+    <span class="cm-comment">//citire n si V</span>
+    <span class="cm-variable">cout</span> <span class="cm-operator">&lt;&lt;</span> <span class="cm-variable">Suma</span>(<span class="cm-variable">V</span>,<span class="cm-number">1</span>,<span class="cm-variable">n</span>);
+    <span class="cm-keyword">return</span> <span class="cm-number">0</span>;
+}</pre>
+
+                    </div>
+                    <div class="content col-lg-4">
+                        <div class="post-thumbnail-list">
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="aplicatii.html">Maximul dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a2.html">Minimul dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a3.html">Suma elementelor dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a4.html">Cmmdc al elementelor dintr-un vector</a>
+                                </div>
+                            </div>
+                            <div class="post-thumbnail-entry">
+                                <div class="post-thumbnail-content">
+                                    <a href="a5.html">Căutare binară</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="widget">
+                                <div class="widget-title">Divide Et Impera</div>
+                                <p class="mb-5">Divide et impera se bazează pe principiul descompunerii problemei în două sau mai multe subprobleme (mai ușoare), care se rezolvă, iar soluția pentru problema inițială se obține combinând soluțiile subproblemelor.  </p>
+                                <a href="detalii.html" class="btn btn-inverted">DETALII</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="widget">
+                                        <div class="widget-title">Meniu</div>
+                                        <ul class="list">
+                                            <li><a href="index.html">Prima pagină</a></li>
+                                            <li><a href="detalii.html">Prezentare generală</a></li>
+                                            <li><a href="strategie.html">Strategie</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="widget">
+                                        <div class="widget-title">&nbsp;</div>
+                                        <ul class="list">
+                                            <li><a href="aplicatii.html">Aplicații</a></li>
+                                            <li><a href="contact.html">Contact</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <a id="scrollTop"><i class="icon-chevron-up"></i><i class="icon-chevron-up"></i></a>
+    <script src="js/jquery.js"></script>
+    <script src="js/plugins.js"></script>
+    <script src="js/functions.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>Divide Et Impera</title>
+    <link href="css/plugins.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="body-inner">
+        <header id="header" data-transparent="true" data-fullwidth="true" class="submenu-light">
+            <div class="header-inner">
+                <div class="container">
+                    <div id="logo">
+                        <a href="index.html">
+                            <span class="logo-default">Divide Et Impera</span>
+                            <span class="logo-dark">Divide Et Impera</span>
+                        </a>
+                    </div>
+                    <div id="mainMenu">
+                        <div class="container">
+                            <nav>
+                                <ul>
+                                    <li><a href="index.html">Prima pagină</a></li>
+                                    <li><a href="detalii.html">Prezentare generală</a></li>
+                                    <li><a href="strategie.html">Strategie</a></li>
+                                    <li><a href="aplicatii.html">Aplicații</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section id="page-title" data-bg-parallax="images/bg.png">
+            <div class="container dark">
+                <div class="page-title">
+                    <h1>Contactați-ne</h1>
+                    <span>Detalii despre metodele de contact</span>
+                </div>
+                <div class="breadcrumb">
+                    <ul>
+                        <li><a href="index.html">Prima pagină</a> </li>
+                        <li class="active"><a href="#">Contact</a> </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h3 class="text-uppercase">Detalii despre autor</h3>
+                        <div class="row">
+                            <div class="col-lg-12 pt-5 mt-5">
+                                <h3> Ilie Victor Andrei</h3>
+                                <h3> Liceul Teoretic de Informatica "Grigore Moisil" - Iași </h3>
+                                <h3> Clasa a XII-a A </h3>
+                                <h3> Profesor coordonator: Țibu Mirela </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h3 class="text-uppercase">Contactați-ne</h3>
+                        <p>Completați formularul de mai jos pentru a intra în contact cu noi.</p>
+                        <div class="m-t-30">
+                            <form class="widget-contact-form" novalidate action="include/contact-form.php" role="form" method="post">
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label for="name">Nume</label>
+                                        <input type="text" aria-required="true" name="widget-contact-form-name" required class="form-control required name" placeholder="Introduceți numele">
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="email">Email</label>
+                                        <input type="email" aria-required="true" name="widget-contact-form-email" required class="form-control required email" placeholder="Introduceți adresa de email">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-12">
+                                        <label for="subject">Subiect</label>
+                                        <input type="text" name="widget-contact-form-subject" required class="form-control required" placeholder="Subiect...">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Mesaj</label>
+                                    <textarea type="text" name="widget-contact-form-message" required rows="5" class="form-control required" placeholder="Introduceți mesajul dumneavoastră"></textarea>
+                                </div>
+                                <button class="btn" type="submit" id="form-submit"><i class="fa fa-paper-plane"></i>&nbsp;Trimite mesaj</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="widget">
+                                <div class="widget-title">Divide Et Impera</div>
+                                <p class="mb-5">Divide et impera se bazează pe principiul descompunerii problemei în două sau mai multe subprobleme (mai ușoare), care se rezolvă, iar soluția pentru problema inițială se obține combinând soluțiile subproblemelor.  </p>
+                                <a href="detalii.html" class="btn btn-inverted">DETALII</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="widget">
+                                        <div class="widget-title">Meniu</div>
+                                        <ul class="list">
+                                            <li><a href="index.html">Prima pagină</a></li>
+                                            <li><a href="detalii.html">Prezentare generală</a></li>
+                                            <li><a href="strategie.html">Strategie</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="widget">
+                                        <div class="widget-title">&nbsp;</div>
+                                        <ul class="list">
+                                            <li><a href="aplicatii.html">Aplicații</a></li>
+                                            <li><a href="contact.html">Contact</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <a id="scrollTop"><i class="icon-chevron-up"></i><i class="icon-chevron-up"></i></a>
+    <script src="js/jquery.js"></script>
+    <script src="js/plugins.js"></script>
+    <script src="js/functions.js"></script>
+</body>
+</html>
